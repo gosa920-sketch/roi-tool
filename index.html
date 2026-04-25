@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ROI計算ツール</title>
+</head>
+<body>
+  <h1>ROI簡易診断</h1>
+
+  <p>月の作業時間（時間）：</p>
+  <input id="hours" type="number"><br>
+
+  <p>時給（円）：</p>
+  <input id="rate" type="number"><br>
+
+  <p>IT導入コスト（月額）：</p>
+  <input id="cost" type="number"><br><br>
+
+  <button onclick="calc()">計算</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    function calc() {
+      let hours = document.getElementById("hours").value;
+      let rate = document.getElementById("rate").value;
+      let cost = document.getElementById("cost").value;
+
+      let saving = hours * rate;
+      let roi = saving - cost;
+
+      document.getElementById("result").innerText =
+        "削減効果: " + saving + "円 / ROI: " + roi + "円";
+    }
+  </script>
+</body>
+</html>
